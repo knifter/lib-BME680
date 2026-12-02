@@ -131,8 +131,7 @@ BME680::measurement_t *BME680::readMeasurement()
 	// Burst read status + all data registers so they belong to the same measurement (datasheet 5.3.4 shadowing)
 	// 0x1D status, 0x1E -, 0x1F..0x21 press, 0x22..0x24 temp, 0x25..0x26 hum, 0x27..0x29 -, 0x2A..0x2B gas_r
 	uint8_t buf[15];
-	readreg(REG_MEAS_STATUS, buf, 15);
-	if(last_error())
+	if(!readreg(REG_MEAS_STATUS, buf, 15))
 	{
 		// ERROR("I2C Read error: %d/%s", last_error(), last_error_text());
 		measurement.error = 1;
@@ -210,14 +209,11 @@ bool BME680::read_calibration()
 	uint8_t c1[23], c2[14], c3[5];
 
 	// Calibration register blocks as in the Bosch BME68x API, mapping per datasheet tables 11..15
-	readreg(REG_COEFF1, c1, 23);		// 0x8A..0xA0
-	if(last_error())
+	if(!readreg(REG_COEFF1, c1, 23))		// 0x8A..0xA0
 		return false;
-	readreg(REG_COEFF2, c2, 14);		// 0xE1..0xEE
-	if(last_error())
+	if(!readreg(REG_COEFF2, c2, 14))		// 0xE1..0xEE
 		return false;
-	readreg(REG_RES_HEAT_VAL, c3, 5);	// 0x00..0x04
-	if(last_error())
+	if(!readreg(REG_RES_HEAT_VAL, c3, 5))	// 0x00..0x04
 		return false;
 
 	// Temperature, table 11

@@ -1,0 +1,28 @@
+{
+  "name": "lib-BME680",
+  "version": "1.0.0",
+  "description": "lib-TwoWireDevice driver for the Bosch BME680 gas, temperature, humidity and pressure sensor over I2C.",
+  "keywords": ["bme680", "gas", "voc", "bosch", "humidity", "temperature", "pressure", "barometer", "i2c", "esp32", "arduino"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/knifter/lib-BME680"
+  },
+  "authors": {
+    "name": "Tijs van Roon",
+    "url": "https://github.com/knifter",
+    "maintainer": true
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/knifter/lib-BME680",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "dependencies": [
+    {
+      "name": "lib-TwoWireDevice",
+      "version": "https://github.com/knifter/lib-TwoWireDevice"
+    }
+  ],
+  "build": {
+    "srcDir": "src"
+  }
+}
